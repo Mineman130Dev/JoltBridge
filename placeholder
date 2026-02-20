@@ -1,0 +1,17 @@
+import socket
+import rumps
+
+mac_address_str = '6c:7e:67:d3:ab:f6' # My devices mac address string
+mac_bytes = int(mac_address_str.replace(":", ""), 16).to_bytes(6,byteorder= 'big') # Take my mac address and tranlate into bytes
+
+header = b'\xff' * 6 # byte 255 times 6
+body = mac_bytes * 16 # The mac bytes times 16
+packet = header + body # Add header and body together
+
+sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM) # Create socket
+sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1) # Broadcastes a command to flip a switch to '1' and shout to 'everyone' address  
+sock.sendto(packet, ('255.255.255.255', 9)) # Send packet
+
+print("Packet sent successfully") # Makes sure packet was sent
+print(len(packet)) # 102
+print(mac_bytes) # Output: b'l~g\xd3\xab\xf6'
